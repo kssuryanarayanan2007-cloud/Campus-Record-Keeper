@@ -3,20 +3,50 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: CampusOne Portal API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: auth
+    description: Authentication
+  - name: users
+    description: User management
+  - name: departments
+    description: Department management
+  - name: courses
+    description: Course management
+  - name: subjects
+    description: Subject management
+  - name: students
+    description: Student management
+  - name: teachers
+    description: Teacher management
+  - name: applications
+    description: Admission applications
+  - name: attendance
+    description: Attendance management
+  - name: marks
+    description: Marks management
+  - name: learning-records
+    description: Learning records
+  - name: peer-records
+    description: Peer activity records
+  - name: certificates
+    description: Load certificates
+  - name: announcements
+    description: Announcements
+  - name: dashboard
+    description: Dashboard analytics
+
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +54,1274 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /auth/login:
+    post:
+      operationId: login
+      tags: [auth]
+      summary: Login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginRequest"
+      responses:
+        "200":
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LoginResponse"
+        "401":
+          description: Invalid credentials
+
+  /auth/logout:
+    post:
+      operationId: logout
+      tags: [auth]
+      summary: Logout
+      responses:
+        "200":
+          description: Logged out
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /auth/me:
+    get:
+      operationId: getCurrentUser
+      tags: [auth]
+      summary: Get current user
+      responses:
+        "200":
+          description: Current user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "401":
+          description: Not authenticated
+
+  /departments:
+    get:
+      operationId: getDepartments
+      tags: [departments]
+      summary: List departments
+      responses:
+        "200":
+          description: List of departments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Department"
+    post:
+      operationId: createDepartment
+      tags: [departments]
+      summary: Create department
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateDepartmentBody"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Department"
+
+  /departments/{id}:
+    get:
+      operationId: getDepartment
+      tags: [departments]
+      summary: Get department
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Department
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Department"
+    put:
+      operationId: updateDepartment
+      tags: [departments]
+      summary: Update department
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateDepartmentBody"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Department"
+    delete:
+      operationId: deleteDepartment
+      tags: [departments]
+      summary: Delete department
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /courses:
+    get:
+      operationId: getCourses
+      tags: [courses]
+      summary: List courses
+      responses:
+        "200":
+          description: List of courses
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Course"
+    post:
+      operationId: createCourse
+      tags: [courses]
+      summary: Create course
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateCourseBody"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Course"
+
+  /courses/{id}:
+    get:
+      operationId: getCourse
+      tags: [courses]
+      summary: Get course
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Course
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Course"
+    put:
+      operationId: updateCourse
+      tags: [courses]
+      summary: Update course
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateCourseBody"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Course"
+    delete:
+      operationId: deleteCourse
+      tags: [courses]
+      summary: Delete course
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /subjects:
+    get:
+      operationId: getSubjects
+      tags: [subjects]
+      summary: List subjects
+      parameters:
+        - name: departmentId
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: semester
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of subjects
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Subject"
+    post:
+      operationId: createSubject
+      tags: [subjects]
+      summary: Create subject
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateSubjectBody"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Subject"
+
+  /subjects/{id}:
+    get:
+      operationId: getSubject
+      tags: [subjects]
+      summary: Get subject
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Subject
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Subject"
+    put:
+      operationId: updateSubject
+      tags: [subjects]
+      summary: Update subject
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateSubjectBody"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Subject"
+    delete:
+      operationId: deleteSubject
+      tags: [subjects]
+      summary: Delete subject
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /students:
+    get:
+      operationId: getStudents
+      tags: [students]
+      summary: List students
+      parameters:
+        - name: departmentId
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: search
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of students
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/StudentProfile"
+
+  /students/{id}:
+    get:
+      operationId: getStudent
+      tags: [students]
+      summary: Get student
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Student
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StudentProfile"
+    put:
+      operationId: updateStudent
+      tags: [students]
+      summary: Update student
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateStudentBody"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StudentProfile"
+
+  /students/{id}/subjects:
+    get:
+      operationId: getStudentSubjects
+      tags: [students]
+      summary: Get student enrolled subjects
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Student subjects
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Subject"
+
+  /teachers:
+    get:
+      operationId: getTeachers
+      tags: [teachers]
+      summary: List teachers
+      parameters:
+        - name: departmentId
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of teachers
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TeacherProfile"
+    post:
+      operationId: createTeacher
+      tags: [teachers]
+      summary: Create teacher
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateTeacherBody"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TeacherProfile"
+
+  /teachers/{id}:
+    get:
+      operationId: getTeacher
+      tags: [teachers]
+      summary: Get teacher
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Teacher
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TeacherProfile"
+    put:
+      operationId: updateTeacher
+      tags: [teachers]
+      summary: Update teacher
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateTeacherBody"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TeacherProfile"
+    delete:
+      operationId: deleteTeacher
+      tags: [teachers]
+      summary: Delete teacher
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /teachers/{id}/students:
+    get:
+      operationId: getTeacherStudents
+      tags: [teachers]
+      summary: Get students assigned to a teacher
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Students
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/StudentProfile"
+
+  /applications:
+    get:
+      operationId: getApplications
+      tags: [applications]
+      summary: List applications
+      parameters:
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [pending, approved, rejected, waitlisted]
+      responses:
+        "200":
+          description: List of applications
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Application"
+    post:
+      operationId: createApplication
+      tags: [applications]
+      summary: Submit application
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateApplicationBody"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Application"
+
+  /applications/{id}:
+    get:
+      operationId: getApplication
+      tags: [applications]
+      summary: Get application
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Application
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Application"
+    put:
+      operationId: updateApplication
+      tags: [applications]
+      summary: Update application status
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateApplicationBody"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Application"
+
+  /attendance:
+    get:
+      operationId: getAttendance
+      tags: [attendance]
+      summary: List attendance records
+      parameters:
+        - name: studentId
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: subjectId
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of attendance records
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Attendance"
+    post:
+      operationId: createAttendance
+      tags: [attendance]
+      summary: Create/update attendance
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateAttendanceBody"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Attendance"
+
+  /attendance/{id}:
+    put:
+      operationId: updateAttendance
+      tags: [attendance]
+      summary: Update attendance
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateAttendanceBody"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Attendance"
+
+  /marks:
+    get:
+      operationId: getMarks
+      tags: [marks]
+      summary: List marks records
+      parameters:
+        - name: studentId
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: subjectId
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of marks
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Marks"
+    post:
+      operationId: createMarks
+      tags: [marks]
+      summary: Create marks entry
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateMarksBody"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Marks"
+
+  /marks/{id}:
+    put:
+      operationId: updateMarks
+      tags: [marks]
+      summary: Update marks
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateMarksBody"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Marks"
+
+  /learning-records:
+    get:
+      operationId: getLearningRecords
+      tags: [learning-records]
+      summary: List learning records
+      parameters:
+        - name: studentId
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Learning records
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/LearningRecord"
+    post:
+      operationId: createLearningRecord
+      tags: [learning-records]
+      summary: Create learning record
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateLearningRecordBody"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LearningRecord"
+
+  /learning-records/{id}:
+    put:
+      operationId: updateLearningRecord
+      tags: [learning-records]
+      summary: Update learning record
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateLearningRecordBody"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LearningRecord"
+    delete:
+      operationId: deleteLearningRecord
+      tags: [learning-records]
+      summary: Delete learning record
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /peer-records:
+    get:
+      operationId: getPeerRecords
+      tags: [peer-records]
+      summary: List peer records
+      parameters:
+        - name: studentId
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Peer records
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PeerRecord"
+    post:
+      operationId: createPeerRecord
+      tags: [peer-records]
+      summary: Create peer record
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreatePeerRecordBody"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PeerRecord"
+
+  /peer-records/{id}:
+    put:
+      operationId: updatePeerRecord
+      tags: [peer-records]
+      summary: Update peer record
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreatePeerRecordBody"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PeerRecord"
+    delete:
+      operationId: deletePeerRecord
+      tags: [peer-records]
+      summary: Delete peer record
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /certificates:
+    get:
+      operationId: getCertificates
+      tags: [certificates]
+      summary: List load certificates
+      parameters:
+        - name: studentId
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [pending, approved, issued, revoked]
+      responses:
+        "200":
+          description: Certificates
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Certificate"
+    post:
+      operationId: createCertificate
+      tags: [certificates]
+      summary: Generate certificate
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateCertificateBody"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Certificate"
+
+  /certificates/{id}:
+    get:
+      operationId: getCertificate
+      tags: [certificates]
+      summary: Get certificate
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Certificate
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Certificate"
+    put:
+      operationId: updateCertificate
+      tags: [certificates]
+      summary: Update certificate status
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateCertificateBody"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Certificate"
+
+  /certificates/verify/{certificateNo}:
+    get:
+      operationId: verifyCertificate
+      tags: [certificates]
+      summary: Verify certificate by number (public)
+      parameters:
+        - name: certificateNo
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Verification result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CertificateVerification"
+
+  /announcements:
+    get:
+      operationId: getAnnouncements
+      tags: [announcements]
+      summary: List announcements
+      parameters:
+        - name: targetRole
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [all, admin, teacher, student]
+      responses:
+        "200":
+          description: Announcements
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Announcement"
+    post:
+      operationId: createAnnouncement
+      tags: [announcements]
+      summary: Create announcement
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateAnnouncementBody"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Announcement"
+
+  /announcements/{id}:
+    put:
+      operationId: updateAnnouncement
+      tags: [announcements]
+      summary: Update announcement
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateAnnouncementBody"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Announcement"
+    delete:
+      operationId: deleteAnnouncement
+      tags: [announcements]
+      summary: Delete announcement
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /dashboard/admin-stats:
+    get:
+      operationId: getAdminStats
+      tags: [dashboard]
+      summary: Admin dashboard statistics
+      responses:
+        "200":
+          description: Stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminStats"
+
+  /dashboard/student-summary/{studentId}:
+    get:
+      operationId: getStudentSummary
+      tags: [dashboard]
+      summary: Student dashboard summary
+      parameters:
+        - name: studentId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Student summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StudentSummary"
+
+  /dashboard/teacher-summary/{teacherId}:
+    get:
+      operationId: getTeacherSummary
+      tags: [dashboard]
+      summary: Teacher dashboard summary
+      parameters:
+        - name: teacherId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Teacher summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TeacherSummary"
+
+  /dashboard/department-stats:
+    get:
+      operationId: getDepartmentStats
+      tags: [dashboard]
+      summary: Department-wise statistics
+      responses:
+        "200":
+          description: Department stats
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/DepartmentStat"
+
+  /users:
+    get:
+      operationId: getUsers
+      tags: [users]
+      summary: List users
+      parameters:
+        - name: role
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [admin, teacher, student]
+      responses:
+        "200":
+          description: Users
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/User"
+    post:
+      operationId: createUser
+      tags: [users]
+      summary: Create user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateUserBody"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+
+  /users/{id}:
+    get:
+      operationId: getUser
+      tags: [users]
+      summary: Get user
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: User
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+    put:
+      operationId: updateUser
+      tags: [users]
+      summary: Update user
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateUserBody"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+    delete:
+      operationId: deleteUser
+      tags: [users]
+      summary: Delete user
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +1332,965 @@ components:
       required:
         - status
 
+    MessageResponse:
+      type: object
+      properties:
+        message:
+          type: string
+      required:
+        - message
+
+    LoginRequest:
+      type: object
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+      required:
+        - email
+        - password
+
+    LoginResponse:
+      type: object
+      properties:
+        user:
+          $ref: "#/components/schemas/User"
+        message:
+          type: string
+      required:
+        - user
+        - message
+
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+          nullable: true
+        role:
+          type: string
+          enum: [admin, teacher, student]
+        status:
+          type: string
+          enum: [active, inactive, suspended]
+        createdAt:
+          type: string
+      required:
+        - id
+        - name
+        - email
+        - role
+        - status
+        - createdAt
+
+    CreateUserBody:
+      type: object
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+        password:
+          type: string
+        phone:
+          type: string
+          nullable: true
+        role:
+          type: string
+          enum: [admin, teacher, student]
+      required:
+        - name
+        - email
+        - password
+        - role
+
+    UpdateUserBody:
+      type: object
+      properties:
+        name:
+          type: string
+        phone:
+          type: string
+          nullable: true
+        status:
+          type: string
+          enum: [active, inactive, suspended]
+
+    Department:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        code:
+          type: string
+        description:
+          type: string
+          nullable: true
+        hodName:
+          type: string
+          nullable: true
+        studentCount:
+          type: integer
+          nullable: true
+      required:
+        - id
+        - name
+        - code
+
+    CreateDepartmentBody:
+      type: object
+      properties:
+        name:
+          type: string
+        code:
+          type: string
+        description:
+          type: string
+          nullable: true
+        hodName:
+          type: string
+          nullable: true
+      required:
+        - name
+        - code
+
+    Course:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        code:
+          type: string
+        duration:
+          type: integer
+        departmentId:
+          type: integer
+          nullable: true
+        departmentName:
+          type: string
+          nullable: true
+      required:
+        - id
+        - name
+        - code
+        - duration
+
+    CreateCourseBody:
+      type: object
+      properties:
+        name:
+          type: string
+        code:
+          type: string
+        duration:
+          type: integer
+        departmentId:
+          type: integer
+          nullable: true
+      required:
+        - name
+        - code
+        - duration
+
+    Subject:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        code:
+          type: string
+        semester:
+          type: integer
+        credits:
+          type: integer
+        departmentId:
+          type: integer
+          nullable: true
+        departmentName:
+          type: string
+          nullable: true
+      required:
+        - id
+        - name
+        - code
+        - semester
+        - credits
+
+    CreateSubjectBody:
+      type: object
+      properties:
+        name:
+          type: string
+        code:
+          type: string
+        semester:
+          type: integer
+        credits:
+          type: integer
+        departmentId:
+          type: integer
+          nullable: true
+      required:
+        - name
+        - code
+        - semester
+        - credits
+
+    StudentProfile:
+      type: object
+      properties:
+        id:
+          type: integer
+        userId:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+        registerNo:
+          type: string
+        departmentId:
+          type: integer
+          nullable: true
+        departmentName:
+          type: string
+          nullable: true
+        courseId:
+          type: integer
+          nullable: true
+        courseName:
+          type: string
+          nullable: true
+        year:
+          type: integer
+          nullable: true
+        semester:
+          type: integer
+          nullable: true
+        dob:
+          type: string
+          nullable: true
+        gender:
+          type: string
+          nullable: true
+        address:
+          type: string
+          nullable: true
+        admissionYear:
+          type: integer
+          nullable: true
+        guardianName:
+          type: string
+          nullable: true
+        guardianPhone:
+          type: string
+          nullable: true
+        status:
+          type: string
+      required:
+        - id
+        - userId
+        - name
+        - email
+        - registerNo
+        - status
+
+    UpdateStudentBody:
+      type: object
+      properties:
+        year:
+          type: integer
+          nullable: true
+        semester:
+          type: integer
+          nullable: true
+        departmentId:
+          type: integer
+          nullable: true
+        courseId:
+          type: integer
+          nullable: true
+        address:
+          type: string
+          nullable: true
+        guardianName:
+          type: string
+          nullable: true
+        guardianPhone:
+          type: string
+          nullable: true
+
+    TeacherProfile:
+      type: object
+      properties:
+        id:
+          type: integer
+        userId:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+        employeeId:
+          type: string
+        departmentId:
+          type: integer
+          nullable: true
+        departmentName:
+          type: string
+          nullable: true
+        designation:
+          type: string
+          nullable: true
+        specialization:
+          type: string
+          nullable: true
+        status:
+          type: string
+      required:
+        - id
+        - userId
+        - name
+        - email
+        - employeeId
+        - status
+
+    CreateTeacherBody:
+      type: object
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+        password:
+          type: string
+        employeeId:
+          type: string
+        departmentId:
+          type: integer
+          nullable: true
+        designation:
+          type: string
+          nullable: true
+        specialization:
+          type: string
+          nullable: true
+      required:
+        - name
+        - email
+        - password
+        - employeeId
+
+    Application:
+      type: object
+      properties:
+        id:
+          type: integer
+        applicantName:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        coursePreference:
+          type: string
+        academicDetails:
+          type: string
+          nullable: true
+        status:
+          type: string
+          enum: [pending, approved, rejected, waitlisted]
+        submittedAt:
+          type: string
+        reviewedAt:
+          type: string
+          nullable: true
+        reviewRemarks:
+          type: string
+          nullable: true
+        parentName:
+          type: string
+          nullable: true
+        parentPhone:
+          type: string
+          nullable: true
+        address:
+          type: string
+          nullable: true
+        community:
+          type: string
+          nullable: true
+      required:
+        - id
+        - applicantName
+        - email
+        - phone
+        - coursePreference
+        - status
+        - submittedAt
+
+    CreateApplicationBody:
+      type: object
+      properties:
+        applicantName:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        coursePreference:
+          type: string
+        academicDetails:
+          type: string
+          nullable: true
+        parentName:
+          type: string
+          nullable: true
+        parentPhone:
+          type: string
+          nullable: true
+        address:
+          type: string
+          nullable: true
+        community:
+          type: string
+          nullable: true
+      required:
+        - applicantName
+        - email
+        - phone
+        - coursePreference
+
+    UpdateApplicationBody:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [pending, approved, rejected, waitlisted]
+        reviewRemarks:
+          type: string
+          nullable: true
+      required:
+        - status
+
+    Attendance:
+      type: object
+      properties:
+        id:
+          type: integer
+        studentId:
+          type: integer
+        studentName:
+          type: string
+          nullable: true
+        subjectId:
+          type: integer
+        subjectName:
+          type: string
+          nullable: true
+        totalClasses:
+          type: integer
+        attendedClasses:
+          type: integer
+        percentage:
+          type: number
+        updatedBy:
+          type: integer
+          nullable: true
+        updatedAt:
+          type: string
+          nullable: true
+      required:
+        - id
+        - studentId
+        - subjectId
+        - totalClasses
+        - attendedClasses
+        - percentage
+
+    CreateAttendanceBody:
+      type: object
+      properties:
+        studentId:
+          type: integer
+        subjectId:
+          type: integer
+        totalClasses:
+          type: integer
+        attendedClasses:
+          type: integer
+      required:
+        - studentId
+        - subjectId
+        - totalClasses
+        - attendedClasses
+
+    Marks:
+      type: object
+      properties:
+        id:
+          type: integer
+        studentId:
+          type: integer
+        studentName:
+          type: string
+          nullable: true
+        subjectId:
+          type: integer
+        subjectName:
+          type: string
+          nullable: true
+        internal1:
+          type: number
+          nullable: true
+        internal2:
+          type: number
+          nullable: true
+        assignment:
+          type: number
+          nullable: true
+        modelExam:
+          type: number
+          nullable: true
+        semesterExam:
+          type: number
+          nullable: true
+        total:
+          type: number
+          nullable: true
+        grade:
+          type: string
+          nullable: true
+        updatedBy:
+          type: integer
+          nullable: true
+        updatedAt:
+          type: string
+          nullable: true
+      required:
+        - id
+        - studentId
+        - subjectId
+
+    CreateMarksBody:
+      type: object
+      properties:
+        studentId:
+          type: integer
+        subjectId:
+          type: integer
+        internal1:
+          type: number
+          nullable: true
+        internal2:
+          type: number
+          nullable: true
+        assignment:
+          type: number
+          nullable: true
+        modelExam:
+          type: number
+          nullable: true
+        semesterExam:
+          type: number
+          nullable: true
+      required:
+        - studentId
+        - subjectId
+
+    LearningRecord:
+      type: object
+      properties:
+        id:
+          type: integer
+        studentId:
+          type: integer
+        studentName:
+          type: string
+          nullable: true
+        title:
+          type: string
+        category:
+          type: string
+          enum: [workshop, online-course, lab, mini-project, seminar, internship, skill-badge, other]
+        description:
+          type: string
+          nullable: true
+        score:
+          type: number
+          nullable: true
+        date:
+          type: string
+          nullable: true
+        addedBy:
+          type: integer
+          nullable: true
+        createdAt:
+          type: string
+          nullable: true
+      required:
+        - id
+        - studentId
+        - title
+        - category
+
+    CreateLearningRecordBody:
+      type: object
+      properties:
+        studentId:
+          type: integer
+        title:
+          type: string
+        category:
+          type: string
+          enum: [workshop, online-course, lab, mini-project, seminar, internship, skill-badge, other]
+        description:
+          type: string
+          nullable: true
+        score:
+          type: number
+          nullable: true
+        date:
+          type: string
+          nullable: true
+      required:
+        - studentId
+        - title
+        - category
+
+    PeerRecord:
+      type: object
+      properties:
+        id:
+          type: integer
+        studentId:
+          type: integer
+        studentName:
+          type: string
+          nullable: true
+        activityName:
+          type: string
+        peerType:
+          type: string
+          enum: [peer-tutoring, club, mentoring, team-project, peer-evaluation, other]
+        remarks:
+          type: string
+          nullable: true
+        points:
+          type: number
+          nullable: true
+        date:
+          type: string
+          nullable: true
+        updatedBy:
+          type: integer
+          nullable: true
+        createdAt:
+          type: string
+          nullable: true
+      required:
+        - id
+        - studentId
+        - activityName
+        - peerType
+
+    CreatePeerRecordBody:
+      type: object
+      properties:
+        studentId:
+          type: integer
+        activityName:
+          type: string
+        peerType:
+          type: string
+          enum: [peer-tutoring, club, mentoring, team-project, peer-evaluation, other]
+        remarks:
+          type: string
+          nullable: true
+        points:
+          type: number
+          nullable: true
+        date:
+          type: string
+          nullable: true
+      required:
+        - studentId
+        - activityName
+        - peerType
+
+    Certificate:
+      type: object
+      properties:
+        id:
+          type: integer
+        studentId:
+          type: integer
+        studentName:
+          type: string
+          nullable: true
+        registerNo:
+          type: string
+          nullable: true
+        departmentName:
+          type: string
+          nullable: true
+        certificateNo:
+          type: string
+        semester:
+          type: integer
+        academicYear:
+          type: string
+        totalCredits:
+          type: number
+          nullable: true
+        issueDate:
+          type: string
+          nullable: true
+        approvedBy:
+          type: integer
+          nullable: true
+        approvedByName:
+          type: string
+          nullable: true
+        status:
+          type: string
+          enum: [pending, approved, issued, revoked]
+        subjects:
+          type: array
+          nullable: true
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+              code:
+                type: string
+              credits:
+                type: integer
+            required:
+              - name
+              - code
+              - credits
+      required:
+        - id
+        - studentId
+        - certificateNo
+        - semester
+        - academicYear
+        - status
+
+    CreateCertificateBody:
+      type: object
+      properties:
+        studentId:
+          type: integer
+        semester:
+          type: integer
+        academicYear:
+          type: string
+      required:
+        - studentId
+        - semester
+        - academicYear
+
+    UpdateCertificateBody:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [pending, approved, issued, revoked]
+      required:
+        - status
+
+    CertificateVerification:
+      type: object
+      properties:
+        valid:
+          type: boolean
+        certificate:
+          $ref: "#/components/schemas/Certificate"
+          nullable: true
+        message:
+          type: string
+      required:
+        - valid
+        - message
+
+    Announcement:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        content:
+          type: string
+        targetRole:
+          type: string
+          enum: [all, admin, teacher, student]
+        createdBy:
+          type: integer
+          nullable: true
+        createdByName:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+      required:
+        - id
+        - title
+        - content
+        - targetRole
+        - createdAt
+
+    CreateAnnouncementBody:
+      type: object
+      properties:
+        title:
+          type: string
+        content:
+          type: string
+        targetRole:
+          type: string
+          enum: [all, admin, teacher, student]
+      required:
+        - title
+        - content
+        - targetRole
+
+    AdminStats:
+      type: object
+      properties:
+        totalStudents:
+          type: integer
+        totalTeachers:
+          type: integer
+        totalDepartments:
+          type: integer
+        pendingApplications:
+          type: integer
+        certificatesIssued:
+          type: integer
+        lowAttendanceCount:
+          type: integer
+        recentApplications:
+          type: array
+          items:
+            $ref: "#/components/schemas/Application"
+        certificatesByStatus:
+          type: array
+          items:
+            type: object
+            properties:
+              status:
+                type: string
+              count:
+                type: integer
+            required:
+              - status
+              - count
+      required:
+        - totalStudents
+        - totalTeachers
+        - totalDepartments
+        - pendingApplications
+        - certificatesIssued
+        - lowAttendanceCount
+        - recentApplications
+        - certificatesByStatus
+
+    StudentSummary:
+      type: object
+      properties:
+        student:
+          $ref: "#/components/schemas/StudentProfile"
+        attendanceAvg:
+          type: number
+        subjectCount:
+          type: integer
+        totalCredits:
+          type: integer
+        learningRecordCount:
+          type: integer
+        peerRecordCount:
+          type: integer
+        certificateCount:
+          type: integer
+        announcements:
+          type: array
+          items:
+            $ref: "#/components/schemas/Announcement"
+        recentMarks:
+          type: array
+          items:
+            $ref: "#/components/schemas/Marks"
+      required:
+        - student
+        - attendanceAvg
+        - subjectCount
+        - totalCredits
+        - learningRecordCount
+        - peerRecordCount
+        - certificateCount
+        - announcements
+        - recentMarks
+
+    TeacherSummary:
+      type: object
+      properties:
+        teacher:
+          $ref: "#/components/schemas/TeacherProfile"
+        totalStudents:
+          type: integer
+        pendingAttendanceUpdates:
+          type: integer
+        pendingCertificateApprovals:
+          type: integer
+        recentStudents:
+          type: array
+          items:
+            $ref: "#/components/schemas/StudentProfile"
+        announcements:
+          type: array
+          items:
+            $ref: "#/components/schemas/Announcement"
+      required:
+        - teacher
+        - totalStudents
+        - pendingAttendanceUpdates
+        - pendingCertificateApprovals
+        - recentStudents
+        - announcements
+
+    DepartmentStat:
+      type: object
+      properties:
+        departmentId:
+          type: integer
+        departmentName:
+          type: string
+        studentCount:
+          type: integer
+        teacherCount:
+          type: integer
+        courseCount:
+          type: integer
+      required:
+        - departmentId
+        - departmentName
+        - studentCount
+        - teacherCount
+        - courseCount
